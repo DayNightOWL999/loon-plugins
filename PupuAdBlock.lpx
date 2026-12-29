@@ -1,0 +1,13 @@
+#!name=朴朴超市去广告（自建）
+#!desc=去开屏广告、屏幕边缘悬浮小广告。基于 2026-12-29 抓包证据。
+#!author=Alex / Muse
+#!tag=去广告
+#!date=2026-12-29
+#!loon_version=3.5.1
+
+[Script]
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1/ then script("https://raw.githubusercontent.com/DayNightOWL999/loon-plugins/main/pupu-adblock.js") with requires_body=true, tag="朴朴开屏与边缘悬浮"
+response if ${url} ~= /^https:\/\/j1\.pupuapi\.com\/client\/marketing\/strategy\/floating_layer\// then script("https://raw.githubusercontent.com/DayNightOWL999/loon-plugins/main/pupu-adblock.js") with requires_body=true, tag="朴朴边缘悬浮层"
+
+[MitM]
+hostname = j1.pupuapi.com
